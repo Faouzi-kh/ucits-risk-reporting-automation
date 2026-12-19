@@ -1,0 +1,212 @@
+// ============================================================
+// Power BI Desktop — Import rapide des 11 tables gold Parquet
+// Projet : UCITS Risk & Regulatory Reporting Automation
+// Données de démonstration : fonds simulé, taux BCE publics.
+//
+// PRINCIPE
+// - Créer d’abord le paramètre texte FolderPath (voir bloc 0).
+// - Puis créer une requête vide par table, ouvrir l’Éditeur avancé,
+//   remplacer tout le contenu par le bloc de la table, cliquer Terminé,
+//   puis renommer la requête exactement comme la table.
+// - Ne pas coller tout ce fichier dans une seule requête : Power BI
+//   charge une table par requête. Ce fichier est une bibliothèque de
+//   blocs prêts à copier-coller, sans sélecteur de fichier à répéter.
+//
+// CHEMIN ATTENDU
+// C:\path\to\ucits-risk-reporting\powerbi\export_parquet\<table>.parquet
+//
+// TYPES
+// Parquet transporte le schéma Databricks : dates, décimaux, entiers,
+// booléens et textes arrivent typés. Aucune conversion Power Query.
+// Les colonnes weight_* sont des fractions (0.4881 = 48,81 %) :
+// appliquer seulement le format d’affichage Pourcentage dans Power BI,
+// ne jamais multiplier par 100 dans Power Query.
+// ============================================================
+
+
+// ------------------------------------------------------------
+// 0) PARAMÈTRE À CRÉER UNE SEULE FOIS : FolderPath
+// ------------------------------------------------------------
+// Méthode recommandée dans Power Query :
+//   Accueil > Gérer les paramètres > Nouveau paramètre
+//   Nom            : FolderPath
+//   Type           : Texte
+//   Valeur actuelle: C:\path\to\ucits-risk-reporting\powerbi\export_parquet
+//   (sans antislash final)
+//
+// Alternative : créer une requête vide nommée FolderPath et coller
+// le bloc ci-dessous dans l’Éditeur avancé. Power BI la reconnaîtra
+// comme paramètre grâce aux métadonnées IsParameterQuery.
+
+"C:\path\to\ucits-risk-reporting\powerbi\export_parquet" meta [
+    IsParameterQuery = true,
+    Type = "Text",
+    IsParameterQueryRequired = true
+]
+
+
+// ------------------------------------------------------------
+// 1) REQUÊTE À CRÉER : portfolio_valuation_daily
+//    NAV quotidienne et réconciliation — 260 lignes attendues
+//    Fichier : C:\path\to\ucits-risk-reporting\powerbi\export_parquet\portfolio_valuation_daily.parquet
+// ------------------------------------------------------------
+let
+    Source = Parquet.Document(
+        File.Contents(FolderPath & "\portfolio_valuation_daily.parquet")
+    )
+in
+    Source
+
+
+// ------------------------------------------------------------
+// 2) REQUÊTE À CRÉER : position_valuation_daily
+//    Historique positions — optionnel pour les 5 pages — 57 200 lignes attendues
+//    Fichier : C:\path\to\ucits-risk-reporting\powerbi\export_parquet\position_valuation_daily.parquet
+// ------------------------------------------------------------
+let
+    Source = Parquet.Document(
+        File.Contents(FolderPath & "\position_valuation_daily.parquet")
+    )
+in
+    Source
+
+
+// ------------------------------------------------------------
+// 3) REQUÊTE À CRÉER : position_valuation_latest
+//    Positions à la dernière date — 220 lignes attendues
+//    Fichier : C:\path\to\ucits-risk-reporting\powerbi\export_parquet\position_valuation_latest.parquet
+// ------------------------------------------------------------
+let
+    Source = Parquet.Document(
+        File.Contents(FolderPath & "\position_valuation_latest.parquet")
+    )
+in
+    Source
+
+
+// ------------------------------------------------------------
+// 4) REQUÊTE À CRÉER : allocation_asset_class
+//    Allocation par classe d’actifs — 1 040 lignes attendues
+//    Fichier : C:\path\to\ucits-risk-reporting\powerbi\export_parquet\allocation_asset_class.parquet
+// ------------------------------------------------------------
+let
+    Source = Parquet.Document(
+        File.Contents(FolderPath & "\allocation_asset_class.parquet")
+    )
+in
+    Source
+
+
+// ------------------------------------------------------------
+// 5) REQUÊTE À CRÉER : allocation_country
+//    Allocation par pays — 3 120 lignes attendues
+//    Fichier : C:\path\to\ucits-risk-reporting\powerbi\export_parquet\allocation_country.parquet
+// ------------------------------------------------------------
+let
+    Source = Parquet.Document(
+        File.Contents(FolderPath & "\allocation_country.parquet")
+    )
+in
+    Source
+
+
+// ------------------------------------------------------------
+// 6) REQUÊTE À CRÉER : allocation_currency
+//    Allocation par devise — 1 040 lignes attendues
+//    Fichier : C:\path\to\ucits-risk-reporting\powerbi\export_parquet\allocation_currency.parquet
+// ------------------------------------------------------------
+let
+    Source = Parquet.Document(
+        File.Contents(FolderPath & "\allocation_currency.parquet")
+    )
+in
+    Source
+
+
+// ------------------------------------------------------------
+// 7) REQUÊTE À CRÉER : top_holdings_latest
+//    Top 20 positions — 20 lignes attendues
+//    Fichier : C:\path\to\ucits-risk-reporting\powerbi\export_parquet\top_holdings_latest.parquet
+// ------------------------------------------------------------
+let
+    Source = Parquet.Document(
+        File.Contents(FolderPath & "\top_holdings_latest.parquet")
+    )
+in
+    Source
+
+
+// ------------------------------------------------------------
+// 8) REQUÊTE À CRÉER : issuer_concentration_latest
+//    Concentration émetteur/groupe — 74 lignes attendues
+//    Fichier : C:\path\to\ucits-risk-reporting\powerbi\export_parquet\issuer_concentration_latest.parquet
+// ------------------------------------------------------------
+let
+    Source = Parquet.Document(
+        File.Contents(FolderPath & "\issuer_concentration_latest.parquet")
+    )
+in
+    Source
+
+
+// ------------------------------------------------------------
+// 9) REQUÊTE À CRÉER : liquidity_buckets_latest
+//    Buckets de liquidité — 4 lignes attendues
+//    Fichier : C:\path\to\ucits-risk-reporting\powerbi\export_parquet\liquidity_buckets_latest.parquet
+// ------------------------------------------------------------
+let
+    Source = Parquet.Document(
+        File.Contents(FolderPath & "\liquidity_buckets_latest.parquet")
+    )
+in
+    Source
+
+
+// ------------------------------------------------------------
+// 10) REQUÊTE À CRÉER : risk_metrics_daily
+//    Risque quotidien — 260 lignes attendues
+//    Fichier : C:\path\to\ucits-risk-reporting\powerbi\export_parquet\risk_metrics_daily.parquet
+// ------------------------------------------------------------
+let
+    Source = Parquet.Document(
+        File.Contents(FolderPath & "\risk_metrics_daily.parquet")
+    )
+in
+    Source
+
+
+// ------------------------------------------------------------
+// 11) REQUÊTE À CRÉER : exceptions_summary
+//    Résumé des exceptions — 8 lignes attendues
+//    Fichier : C:\path\to\ucits-risk-reporting\powerbi\export_parquet\exceptions_summary.parquet
+// ------------------------------------------------------------
+let
+    Source = Parquet.Document(
+        File.Contents(FolderPath & "\exceptions_summary.parquet")
+    )
+in
+    Source
+
+
+// ------------------------------------------------------------
+// APRÈS LES 11 BLOCS
+// ------------------------------------------------------------
+// 1. Vérifier dans le volet Requêtes qu’il y a bien 11 requêtes de
+//    tables + le paramètre FolderPath, sans suffixe du type " (2)".
+// 2. Accueil > Fermer et appliquer.
+// 3. Contrôler les lignes : portfolio 260, positions latest 220,
+//    allocations 1 040 / 3 120 / 1 040, top 20, concentration 74,
+//    liquidité 4, risque 260, exceptions 8.
+//    position_valuation_daily = 57 200 lignes, optionnelle.
+// 4. Formater en Pourcentage (affichage seulement) les fractions :
+//    weight_nav, weight_invested, cash_weight_nav, nav_gap_pct,
+//    issuer_weight_nav, group_weight_nav,
+//    weight_issuers_over_10pct_total, daily_return,
+//    volatility_annualised_260d, drawdown, max_drawdown_to_date,
+//    var_historical_95_1d, var_historical_99_1d.
+//    Exemple : 0.4881 affiché en % donne 48,81 %.
+//    Si une valeur vaut déjà 48.81, ne pas appliquer le format %,
+//    sinon Power BI affichera 4 881 %.
+// 5. Rafraîchissement futur : remplacer les .parquet dans le dossier,
+//    puis Accueil > Actualiser dans Power BI Desktop. Si le dossier
+//    change, modifier uniquement FolderPath.

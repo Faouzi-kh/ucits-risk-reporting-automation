@@ -1,0 +1,298 @@
+table position_valuation_latest
+	lineageTag: 76817037-45cb-43c4-8a4f-ca14dae11146
+
+	column valuation_date
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 47e3ed09-07d1-41dc-b2b5-917e07ad7227
+		summarizeBy: none
+		sourceColumn: valuation_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fund_id
+		dataType: string
+		lineageTag: 6c417426-24fa-43da-a7dc-36a08bc239ec
+		summarizeBy: none
+		sourceColumn: fund_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_id
+		dataType: string
+		lineageTag: 253c2844-d223-4897-b536-0e55fd16bd94
+		summarizeBy: none
+		sourceColumn: instrument_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column position_isin
+		dataType: string
+		lineageTag: 07f7b2e5-5ad4-44f1-984a-665db1ae59fa
+		summarizeBy: none
+		sourceColumn: position_isin
+
+		annotation SummarizationSetBy = Automatic
+
+	column referential_isin
+		dataType: string
+		lineageTag: 5b26a8f1-9e75-471d-bd10-eb2251099931
+		summarizeBy: none
+		sourceColumn: referential_isin
+
+		annotation SummarizationSetBy = Automatic
+
+	column ticker
+		dataType: string
+		lineageTag: e827c04a-6579-4e5a-92fb-12f55fd03302
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_name
+		dataType: string
+		lineageTag: cb357047-8132-45ca-8b11-6c8efd95284c
+		summarizeBy: none
+		sourceColumn: instrument_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_class
+		dataType: string
+		lineageTag: fb005300-c697-414b-892d-d9edf2db1397
+		summarizeBy: none
+		sourceColumn: asset_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_type
+		dataType: string
+		lineageTag: dbc7dc14-735c-4fbe-9b63-ee98bee3853d
+		summarizeBy: none
+		sourceColumn: instrument_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: d71d96de-5bc9-416d-8e8f-69c9ce474871
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_currency
+		dataType: string
+		lineageTag: db04e184-7dff-48ca-a538-d42d5574207e
+		summarizeBy: none
+		sourceColumn: instrument_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_currency
+		dataType: string
+		lineageTag: 0ce61eee-1b45-420e-89f7-e22620c866b5
+		summarizeBy: none
+		sourceColumn: price_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_id
+		dataType: string
+		lineageTag: 0a60948a-7f66-4c1a-abf3-89e15ce25d19
+		summarizeBy: none
+		sourceColumn: issuer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_name
+		dataType: string
+		lineageTag: 1b190d36-7cd5-4968-8475-4b1f30e46a01
+		summarizeBy: none
+		sourceColumn: issuer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_group
+		dataType: string
+		lineageTag: 962c7414-ac22-4296-86df-b24152b39481
+		summarizeBy: none
+		sourceColumn: issuer_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: 3d38326a-ad74-4746-9d37-7c101a6cce67
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_type
+		dataType: string
+		lineageTag: b56eb4b5-3e51-4790-a777-fbfa1c198809
+		summarizeBy: none
+		sourceColumn: issuer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_demo
+		dataType: string
+		lineageTag: 43d0dab6-dd2b-4313-96b1-45c5c99d2421
+		summarizeBy: none
+		sourceColumn: rating_demo
+
+		annotation SummarizationSetBy = Automatic
+
+	column liquidity_bucket
+		dataType: string
+		lineageTag: 75e16182-b282-456f-9d63-8e3016b2505c
+		summarizeBy: none
+		sourceColumn: liquidity_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column maturity_date
+		dataType: dateTime
+		formatString: dd MMMM yyyy
+		lineageTag: 39c9747d-f1c8-4d3d-ab46-32e23e8bd688
+		summarizeBy: none
+		sourceColumn: maturity_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column quantity
+		dataType: double
+		lineageTag: 689cb486-3dfb-48ce-bf82-611183bc9665
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price
+		dataType: double
+		lineageTag: d98420b8-5b18-4119-ad88-bc6c2894a612
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fx_rate_foreign_per_eur
+		dataType: double
+		lineageTag: 7f26ff32-ba8b-4ec4-ac61-06f4eece76b5
+		summarizeBy: sum
+		sourceColumn: fx_rate_foreign_per_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_valued
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f2d54871-8048-409a-b1d1-508c38fccd68
+		summarizeBy: none
+		sourceColumn: is_valued
+
+		annotation SummarizationSetBy = Automatic
+
+	column exclusion_reason
+		dataType: string
+		lineageTag: a2351e9a-a6bd-4511-b2c4-450d4427fd40
+		summarizeBy: none
+		sourceColumn: exclusion_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_eur
+		dataType: double
+		lineageTag: 8afdff51-15e6-4bd0-82df-3fcfdcb632c1
+		summarizeBy: sum
+		sourceColumn: market_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column market_value_silver_eur
+		dataType: double
+		lineageTag: c512a928-5dad-4d54-8f5d-8a47d8481a43
+		summarizeBy: sum
+		sourceColumn: market_value_silver_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accounting_market_value_eur
+		dataType: double
+		lineageTag: 11568815-3b76-4314-86cf-a20882dc8e6a
+		summarizeBy: sum
+		sourceColumn: accounting_market_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weight_nav
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cbdfb18b-1360-4a91-9c5c-4b883d93cbd2
+		summarizeBy: sum
+		sourceColumn: weight_nav
+
+		annotation SummarizationSetBy = Automatic
+
+	column nav_recalculated_eur
+		dataType: double
+		lineageTag: 181bca13-589c-43ac-be6f-b7b45c84ccd7
+		summarizeBy: sum
+		sourceColumn: nav_recalculated_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nav_accounting_eur
+		dataType: double
+		lineageTag: 16ebf5e4-14f9-4417-b4bd-1bb1de7b39a6
+		summarizeBy: sum
+		sourceColumn: nav_accounting_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column built_at
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: e1c58185-3d3d-46ed-b0f3-ddad04afda2b
+		summarizeBy: none
+		sourceColumn: built_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition position_valuation_latest = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(FolderPath & "\position_valuation_latest.parquet")
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

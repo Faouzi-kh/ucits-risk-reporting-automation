@@ -1,0 +1,283 @@
+table _Measures
+	lineageTag: b97c0308-9a01-4ac0-bb2f-0d099a155bec
+
+	measure 'Recalculated NAV' =
+			
+			VAR LatestDate = MAX ( portfolio_valuation_daily[valuation_date] )
+			RETURN
+			    CALCULATE (
+			        MAX ( portfolio_valuation_daily[nav_recalculated_eur] ),
+			        portfolio_valuation_daily[valuation_date] = LatestDate
+			    )
+		formatString: "€"#,##0;-"€"#,##0;"€"0
+		lineageTag: 85726123-3e9c-4186-90e1-95f6824d08b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Accounting NAV' =
+			
+			VAR LatestDate = MAX ( portfolio_valuation_daily[valuation_date] )
+			RETURN
+			    CALCULATE (
+			        MAX ( portfolio_valuation_daily[nav_accounting_eur] ),
+			        portfolio_valuation_daily[valuation_date] = LatestDate
+			    )
+		formatString: "€"#,##0;-"€"#,##0;"€"0
+		lineageTag: f7879e4a-14f2-4446-b561-1470d89cfa7e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'NAV gap (€)' = [Recalculated NAV] - [Accounting NAV]
+		formatString: "€"#,##0;-"€"#,##0;"€"0
+		lineageTag: bc3267bf-78da-480b-bfa9-ecc6cde8e59e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'NAV gap (%)' = DIVIDE ( [NAV gap (€)], [Accounting NAV] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9c969142-060a-45b3-8568-f0281ca78057
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valued positions' =
+			
+			VAR LatestDate = MAX ( portfolio_valuation_daily[valuation_date] )
+			RETURN
+			    CALCULATE (
+			        MAX ( portfolio_valuation_daily[positions_valued] ),
+			        portfolio_valuation_daily[valuation_date] = LatestDate
+			    )
+		formatString: 0
+		lineageTag: ea99de01-0f0f-4409-a303-6aeef72f6ccc
+
+	measure 'Unvalued positions' =
+			
+			VAR LatestDate = MAX ( portfolio_valuation_daily[valuation_date] )
+			RETURN
+			    CALCULATE (
+			        MAX ( portfolio_valuation_daily[positions_unvalued] ),
+			        portfolio_valuation_daily[valuation_date] = LatestDate
+			    )
+		formatString: 0
+		lineageTag: f2d09645-024d-49ec-8afa-63702cc2853f
+
+	measure 'Total exceptions' = SUM ( exceptions_summary[exceptions_count] )
+		formatString: 0
+		lineageTag: ace335ff-a82d-4e14-b477-1de699787a74
+
+	measure 'Asset class allocation (% NAV)' =
+			VAR LatestDate = MAX ( allocation_asset_class[valuation_date] )
+			RETURN
+			    CALCULATE (
+			        SUM ( allocation_asset_class[weight_nav] ),
+			        ALLEXCEPT ( allocation_asset_class, allocation_asset_class[asset_class] ),
+			        allocation_asset_class[valuation_date] = LatestDate
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9c32801c-5616-5d12-b186-0efca2f2c6a7
+
+	measure 'Country allocation (% NAV)' =
+			VAR LatestDate = MAX ( allocation_country[valuation_date] )
+			RETURN
+			    CALCULATE (
+			        SUM ( allocation_country[weight_nav] ),
+			        ALLEXCEPT ( allocation_country, allocation_country[country] ),
+			        allocation_country[valuation_date] = LatestDate
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2ed13779-537b-5f25-a417-5182e53fa6ee
+
+	measure 'Currency allocation (% NAV)' =
+			VAR LatestDate = MAX ( allocation_currency[valuation_date] )
+			RETURN
+			    CALCULATE (
+			        SUM ( allocation_currency[weight_nav] ),
+			        ALLEXCEPT ( allocation_currency, allocation_currency[instrument_currency] ),
+			        allocation_currency[valuation_date] = LatestDate
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 390fa9c4-0535-50d7-8533-ffff65ddd2b0
+
+	measure 'Asset class allocation history (% NAV)' =
+			SUM ( allocation_asset_class[weight_nav] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6d9a01d2-2996-52c0-99dd-55f4229ac567
+
+	measure 'Equity allocation history (% NAV)' =
+			CALCULATE ( SUM ( allocation_asset_class[weight_nav] ), allocation_asset_class[asset_class] = "Equity" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6c0d73b5-6e08-4e0b-b90e-8902a27a9863
+
+	measure 'Corporate Bond allocation history (% NAV)' =
+			CALCULATE ( SUM ( allocation_asset_class[weight_nav] ), allocation_asset_class[asset_class] = "Corporate Bond" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3f7254d8-d51c-4aac-bff7-6a43a52d2908
+
+	measure 'Government Bond allocation history (% NAV)' =
+			CALCULATE ( SUM ( allocation_asset_class[weight_nav] ), allocation_asset_class[asset_class] = "Government Bond" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f651f6f8-2ed0-4683-b818-004f600028e4
+
+	measure 'ETF allocation history (% NAV)' =
+			CALCULATE ( SUM ( allocation_asset_class[weight_nav] ), allocation_asset_class[asset_class] = "ETF" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 33da21b9-5c1b-4adb-adfc-cc4ea45202f4
+
+	measure 'Largest holding (% NAV)' =
+			MAX ( top_holdings_latest[weight_nav] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f4362fad-61d6-56ba-add7-4f77568e1c11
+
+	measure 'Largest issuer (% NAV)' =
+			MAX ( issuer_concentration_latest[issuer_weight_nav] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4a7e7d47-f52b-53cc-bfb0-237b09a7dba7
+
+	measure 'Largest group (% NAV)' =
+			MAX ( issuer_concentration_latest[group_weight_nav] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f78d9453-c57e-5657-9708-b99df0fd477f
+
+	measure 'Issuers > 5%' =
+			COUNTROWS ( FILTER ( ALL ( issuer_concentration_latest ), issuer_concentration_latest[flag_issuer_over_5pct] = TRUE ) ) + 0
+		formatString: 0
+		lineageTag: d44a474b-60bb-50c9-8b8d-2fab8d9df333
+
+	measure 'Issuers > 10%' =
+			COUNTROWS ( FILTER ( ALL ( issuer_concentration_latest ), issuer_concentration_latest[flag_issuer_over_10pct] = TRUE ) ) + 0
+		formatString: 0
+		lineageTag: 2df87cbf-9145-530a-911a-331146914a3b
+
+	measure 'Liquidity 1D (% NAV)' =
+			CALCULATE ( SUM ( liquidity_buckets_latest[weight_nav] ), liquidity_buckets_latest[liquidity_bucket] = "1D" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 15262be0-0676-59ee-bceb-77e160b38870
+
+	measure 'Liquidity >20D (% NAV)' =
+			CALCULATE ( SUM ( liquidity_buckets_latest[weight_nav] ), liquidity_buckets_latest[liquidity_bucket] = ">20D" )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f9d79b8d-20a3-5788-ac10-1ab5c0da87ea
+
+	measure 'Issuer weight (% NAV)' =
+			SUM ( issuer_concentration_latest[issuer_weight_nav] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f538aac8-69ae-5b2c-a3bb-1df781dd6144
+
+	measure 'Group weight (% NAV)' =
+			IF ( HASONEVALUE ( issuer_concentration_latest[issuer_name] ), MAX ( issuer_concentration_latest[group_weight_nav] ), BLANK () )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0f8c49df-9052-5ca1-8a2d-89628552d35b
+
+	measure 'Issuer value (€)' =
+			SUM ( issuer_concentration_latest[market_value_eur] )
+		formatString: "€"#,##0;-"€"#,##0;"€"0
+		lineageTag: 08fd7247-cde8-54a1-9c66-175b7c7e793d
+
+	measure 'Issuer country' =
+			VAR IssuerId = SELECTEDVALUE ( issuer_concentration_latest[issuer_id] ) RETURN CALCULATE ( MAX ( position_valuation_latest[country] ), FILTER ( ALL ( position_valuation_latest ), position_valuation_latest[issuer_id] = IssuerId ) )
+		lineageTag: e8773da8-ee65-536b-a204-9010ebc934ed
+
+	measure 'Issuer 5/10 limit status' =
+			IF ( NOT HASONEVALUE ( issuer_concentration_latest[issuer_name] ), "—", IF ( [Issuer weight (% NAV)] > 0.10, "ALERT >10%", IF ( [Issuer weight (% NAV)] > 0.05, "WATCH >5%", "OK ≤5%" ) ) )
+		lineageTag: ca5413f1-0cbb-5dd8-80ec-f88b22e6a251
+
+	measure 'Group 10% limit status' =
+			IF ( NOT HASONEVALUE ( issuer_concentration_latest[issuer_name] ), "—", IF ( [Group weight (% NAV)] > 0.10, "ALERT >10%", "OK ≤10%" ) )
+		lineageTag: 2d040390-516f-52f0-aade-347ef20f1770
+
+	measure 'Liquidity bucket (% NAV)' =
+			SUM ( liquidity_buckets_latest[weight_nav] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 68eed004-65c2-5f49-ac4c-3acf86c8be59
+
+	measure 'Liquidity bucket order' =
+			SWITCH ( SELECTEDVALUE ( liquidity_buckets_latest[liquidity_bucket] ), "1D", 1, "2-5D", 2, "6-20D", 3, ">20D", 4, 99 )
+		formatString: 0
+		lineageTag: cfc0ff3c-bff1-5e0f-9e99-01b3ebaa8285
+
+	measure 'Annualised volatility' =
+			VAR LatestDate = MAX ( risk_metrics_daily[valuation_date] )
+			RETURN
+			    CALCULATE (
+			        MAX ( risk_metrics_daily[volatility_annualised_260d] ),
+			        risk_metrics_daily[valuation_date] = LatestDate
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4e0bee5f-916d-446e-a5b2-9cdd92a7180a
+	
+	measure 'Maximum drawdown' =
+			VAR LatestDate = MAX ( risk_metrics_daily[valuation_date] )
+			RETURN
+			    CALCULATE (
+			        MAX ( risk_metrics_daily[max_drawdown_to_date] ),
+			        risk_metrics_daily[valuation_date] = LatestDate
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6131facd-2496-4235-b7b0-003cde532349
+	
+	measure 'Historical 95% VaR (1-day)' =
+			VAR LatestDate = MAX ( risk_metrics_daily[valuation_date] )
+			RETURN
+			    CALCULATE (
+			        MAX ( risk_metrics_daily[var_historical_95_1d] ),
+			        risk_metrics_daily[valuation_date] = LatestDate
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 554dc5a8-52d5-4f7f-83d7-9cd467da7204
+	
+	measure 'Historical 99% VaR (1-day)' =
+			VAR LatestDate = MAX ( risk_metrics_daily[valuation_date] )
+			RETURN
+			    CALCULATE (
+			        MAX ( risk_metrics_daily[var_historical_99_1d] ),
+			        risk_metrics_daily[valuation_date] = LatestDate
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 795cdaca-e628-455b-b3e4-6c21617d9624
+	
+	measure 'Latest daily return' =
+			VAR LatestDate = MAX ( risk_metrics_daily[valuation_date] )
+			RETURN
+			    CALCULATE (
+			        MAX ( risk_metrics_daily[daily_return] ),
+			        risk_metrics_daily[valuation_date] = LatestDate
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: dba255cb-85cf-4c19-b41c-3c3ec67ac045
+	
+	measure 'Critical exceptions' =
+			CALCULATE ( SUM ( exceptions_summary[exceptions_count] ), exceptions_summary[severity] = "CRITICAL" ) + 0
+		formatString: 0
+		lineageTag: 114e7d59-b7c6-4ae2-8087-a32c9b3b6bc5
+	
+	measure 'Historical drawdown' =
+			MAX ( risk_metrics_daily[drawdown] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 63586075-b0ad-48db-9690-2e778ee85dd3
+	
+	measure 'Historical volatility' =
+			MAX ( risk_metrics_daily[volatility_annualised_260d] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2995d961-d9f9-4d74-98e6-8043579e76e8
+	
+	measure 'Exceptions by rule' =
+			SUM ( exceptions_summary[exceptions_count] )
+		formatString: 0
+		lineageTag: 03d03e0a-38c7-4e10-8b6a-813bae68030b
+
+	measure 'Exclusion reason' =
+			SWITCH ( SELECTEDVALUE ( position_valuation_latest[exclusion_reason] ), "Prix manquant", "Missing price", "Quantité négative", "Negative quantity", SELECTEDVALUE ( position_valuation_latest[exclusion_reason] ) )
+		lineageTag: 7d2f4b6a-8c1e-4a5f-9b3d-2e6a1c8f5d40
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Column1" = _t]),
+				    #"Changed type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed columns" = Table.RemoveColumns(#"Changed type",{"Column1"})
+				in
+				    #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

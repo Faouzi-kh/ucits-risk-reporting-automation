@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ucits-risk-reporting"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c565b4e6-be38-4dfe-9027-7f4baa449f3d"
+  }
+}

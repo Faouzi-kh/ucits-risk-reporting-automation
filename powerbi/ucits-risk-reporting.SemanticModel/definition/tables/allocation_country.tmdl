@@ -1,0 +1,99 @@
+table allocation_country
+	lineageTag: 223fffa2-34f6-44f4-bee8-33f64ee4653a
+
+	column valuation_date
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 32590b7b-e4ab-49a7-9a8d-82be97b9e76f
+		summarizeBy: none
+		sourceColumn: valuation_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fund_id
+		dataType: string
+		lineageTag: 2d802428-ebbe-4b91-b7da-8b54c6e28946
+		summarizeBy: none
+		sourceColumn: fund_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 182737de-6992-4dae-90d0-b7d2a62b55b3
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column positions_valued
+		dataType: int64
+		formatString: 0
+		lineageTag: d2dc2b64-0105-46f4-b513-fb16ec3d5cb6
+		summarizeBy: sum
+		sourceColumn: positions_valued
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_eur
+		dataType: double
+		lineageTag: b14e1e38-413c-45e9-ac81-5fe9af7eced7
+		summarizeBy: sum
+		sourceColumn: market_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weight_nav
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4f1dbdae-bed9-498b-adf5-87259d8e8509
+		summarizeBy: sum
+		sourceColumn: weight_nav
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_invested
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c4708355-34c2-4484-85a2-242331514d46
+		summarizeBy: sum
+		sourceColumn: weight_invested
+
+		annotation SummarizationSetBy = Automatic
+
+	column nav_recalculated_eur
+		dataType: double
+		lineageTag: 107c71fd-bd1f-4bcc-b05f-c9b42babcb7e
+		summarizeBy: sum
+		sourceColumn: nav_recalculated_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column built_at
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: a2caaf17-c146-458b-bf3a-38b5a0631400
+		summarizeBy: none
+		sourceColumn: built_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition allocation_country = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(FolderPath & "\allocation_country.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null]),
+				    #"Changed type" = Table.TransformColumnTypes(Source,{{"weight_nav", Percentage.Type}, {"weight_invested", Percentage.Type}})
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

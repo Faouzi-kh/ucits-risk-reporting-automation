@@ -1,0 +1,197 @@
+DAX MEASURES — UCITS Risk & Regulatory Reporting Automation
+============================================================
+
+These measures already live in the PBIP semantic model
+(powerbi/ucits-risk-reporting.SemanticModel/definition/tables/_Measures.tmdl).
+This file is a readable reference only — do not recreate them by hand
+unless you are rebuilding the model from scratch.
+
+Calendar note: DimDate is an independent calculated calendar
+(CALENDAR(DATE(2025,12,19), DATE(2026,12,17)) for the demo range),
+deliberately decoupled from the fact tables to avoid cyclic-reference
+refresh errors. Extend the end date when the data range grows.
+
+------------------------------------------------------------
+
+Recalculated NAV =
+VAR LatestDate = MAX ( portfolio_valuation_daily[valuation_date] )
+RETURN
+CALCULATE (
+MAX ( portfolio_valuation_daily[nav_recalculated_eur] ),
+portfolio_valuation_daily[valuation_date] = LatestDate
+)
+
+Accounting NAV =
+VAR LatestDate = MAX ( portfolio_valuation_daily[valuation_date] )
+RETURN
+CALCULATE (
+MAX ( portfolio_valuation_daily[nav_accounting_eur] ),
+portfolio_valuation_daily[valuation_date] = LatestDate
+)
+
+NAV gap (€) =
+[Recalculated NAV] - [Accounting NAV]
+
+NAV gap (%) =
+DIVIDE ( [NAV gap (€)], [Accounting NAV] )
+
+Valued positions =
+VAR LatestDate = MAX ( portfolio_valuation_daily[valuation_date] )
+RETURN
+CALCULATE (
+MAX ( portfolio_valuation_daily[positions_valued] ),
+portfolio_valuation_daily[valuation_date] = LatestDate
+)
+
+Unvalued positions =
+VAR LatestDate = MAX ( portfolio_valuation_daily[valuation_date] )
+RETURN
+CALCULATE (
+MAX ( portfolio_valuation_daily[positions_unvalued] ),
+portfolio_valuation_daily[valuation_date] = LatestDate
+)
+
+Total exceptions =
+SUM ( exceptions_summary[exceptions_count] )
+
+Asset class allocation (% NAV) =
+VAR LatestDate = MAX ( allocation_asset_class[valuation_date] )
+RETURN
+CALCULATE (
+SUM ( allocation_asset_class[weight_nav] ),
+ALLEXCEPT ( allocation_asset_class, allocation_asset_class[asset_class] ),
+allocation_asset_class[valuation_date] = LatestDate
+)
+
+Country allocation (% NAV) =
+VAR LatestDate = MAX ( allocation_country[valuation_date] )
+RETURN
+CALCULATE (
+SUM ( allocation_country[weight_nav] ),
+ALLEXCEPT ( allocation_country, allocation_country[country] ),
+allocation_country[valuation_date] = LatestDate
+)
+
+Currency allocation (% NAV) =
+VAR LatestDate = MAX ( allocation_currency[valuation_date] )
+RETURN
+CALCULATE (
+SUM ( allocation_currency[weight_nav] ),
+ALLEXCEPT ( allocation_currency, allocation_currency[instrument_currency] ),
+allocation_currency[valuation_date] = LatestDate
+)
+
+Asset class allocation history (% NAV) =
+SUM ( allocation_asset_class[weight_nav] )
+
+Equity allocation history (% NAV) =
+CALCULATE ( SUM ( allocation_asset_class[weight_nav] ), allocation_asset_class[asset_class] = "Equity" )
+
+Corporate Bond allocation history (% NAV) =
+CALCULATE ( SUM ( allocation_asset_class[weight_nav] ), allocation_asset_class[asset_class] = "Corporate Bond" )
+
+Government Bond allocation history (% NAV) =
+CALCULATE ( SUM ( allocation_asset_class[weight_nav] ), allocation_asset_class[asset_class] = "Government Bond" )
+
+ETF allocation history (% NAV) =
+CALCULATE ( SUM ( allocation_asset_class[weight_nav] ), allocation_asset_class[asset_class] = "ETF" )
+
+Largest holding (% NAV) =
+MAX ( top_holdings_latest[weight_nav] )
+
+Largest issuer (% NAV) =
+MAX ( issuer_concentration_latest[issuer_weight_nav] )
+
+Largest group (% NAV) =
+MAX ( issuer_concentration_latest[group_weight_nav] )
+
+Issuers > 5% =
+COUNTROWS ( FILTER ( ALL ( issuer_concentration_latest ), issuer_concentration_latest[flag_issuer_over_5pct] = TRUE ) ) + 0
+
+Issuers > 10% =
+COUNTROWS ( FILTER ( ALL ( issuer_concentration_latest ), issuer_concentration_latest[flag_issuer_over_10pct] = TRUE ) ) + 0
+
+Liquidity 1D (% NAV) =
+CALCULATE ( SUM ( liquidity_buckets_latest[weight_nav] ), liquidity_buckets_latest[liquidity_bucket] = "1D" )
+
+Liquidity >20D (% NAV) =
+CALCULATE ( SUM ( liquidity_buckets_latest[weight_nav] ), liquidity_buckets_latest[liquidity_bucket] = ">20D" )
+
+Issuer weight (% NAV) =
+SUM ( issuer_concentration_latest[issuer_weight_nav] )
+
+Group weight (% NAV) =
+IF ( HASONEVALUE ( issuer_concentration_latest[issuer_name] ), MAX ( issuer_concentration_latest[group_weight_nav] ), BLANK () )
+
+Issuer value (€) =
+SUM ( issuer_concentration_latest[market_value_eur] )
+
+Issuer country =
+VAR IssuerId = SELECTEDVALUE ( issuer_concentration_latest[issuer_id] ) RETURN CALCULATE ( MAX ( position_valuation_latest[country] ), FILTER ( ALL ( position_valuation_latest ), position_valuation_latest[issuer_id] = IssuerId ) )
+
+Issuer 5/10 limit status =
+IF ( NOT HASONEVALUE ( issuer_concentration_latest[issuer_name] ), "—", IF ( [Issuer weight (% NAV)] > 0.10, "ALERT >10%", IF ( [Issuer weight (% NAV)] > 0.05, "WATCH >5%", "OK ≤5%" ) ) )
+
+Group 10% limit status =
+IF ( NOT HASONEVALUE ( issuer_concentration_latest[issuer_name] ), "—", IF ( [Group weight (% NAV)] > 0.10, "ALERT >10%", "OK ≤10%" ) )
+
+Liquidity bucket (% NAV) =
+SUM ( liquidity_buckets_latest[weight_nav] )
+
+Liquidity bucket order =
+SWITCH ( SELECTEDVALUE ( liquidity_buckets_latest[liquidity_bucket] ), "1D", 1, "2-5D", 2, "6-20D", 3, ">20D", 4, 99 )
+
+Annualised volatility =
+VAR LatestDate = MAX ( risk_metrics_daily[valuation_date] )
+RETURN
+CALCULATE (
+MAX ( risk_metrics_daily[volatility_annualised_260d] ),
+risk_metrics_daily[valuation_date] = LatestDate
+)
+
+Maximum drawdown =
+VAR LatestDate = MAX ( risk_metrics_daily[valuation_date] )
+RETURN
+CALCULATE (
+MAX ( risk_metrics_daily[max_drawdown_to_date] ),
+risk_metrics_daily[valuation_date] = LatestDate
+)
+
+Historical 95% VaR (1-day) =
+VAR LatestDate = MAX ( risk_metrics_daily[valuation_date] )
+RETURN
+CALCULATE (
+MAX ( risk_metrics_daily[var_historical_95_1d] ),
+risk_metrics_daily[valuation_date] = LatestDate
+)
+
+Historical 99% VaR (1-day) =
+VAR LatestDate = MAX ( risk_metrics_daily[valuation_date] )
+RETURN
+CALCULATE (
+MAX ( risk_metrics_daily[var_historical_99_1d] ),
+risk_metrics_daily[valuation_date] = LatestDate
+)
+
+Latest daily return =
+VAR LatestDate = MAX ( risk_metrics_daily[valuation_date] )
+RETURN
+CALCULATE (
+MAX ( risk_metrics_daily[daily_return] ),
+risk_metrics_daily[valuation_date] = LatestDate
+)
+
+Critical exceptions =
+CALCULATE ( SUM ( exceptions_summary[exceptions_count] ), exceptions_summary[severity] = "CRITICAL" ) + 0
+
+Historical drawdown =
+MAX ( risk_metrics_daily[drawdown] )
+
+Historical volatility =
+MAX ( risk_metrics_daily[volatility_annualised_260d] )
+
+Exceptions by rule =
+SUM ( exceptions_summary[exceptions_count] )
+
+Exclusion reason =
+SWITCH ( SELECTEDVALUE ( position_valuation_latest[exclusion_reason] ), "Prix manquant", "Missing price", "Quantité négative", "Negative quantity", SELECTEDVALUE ( position_valuation_latest[exclusion_reason] ) )

@@ -1,0 +1,179 @@
+table risk_metrics_daily
+	lineageTag: 05a5945a-5970-41fd-85fb-83c1b700404e
+
+	column valuation_date
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: c627629f-3162-4327-9c13-f5d1627d7688
+		summarizeBy: none
+		sourceColumn: valuation_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fund_id
+		dataType: string
+		lineageTag: 2cda2b8b-2dd8-44a6-9436-c100b9eb926a
+		summarizeBy: none
+		sourceColumn: fund_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nav_accounting_eur
+		dataType: double
+		lineageTag: 15aa5df1-40b1-461b-9fed-f5ec3f5d4ddb
+		summarizeBy: sum
+		sourceColumn: nav_accounting_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nav_recalculated_eur
+		dataType: double
+		lineageTag: 7aa34ab3-6a05-47f2-928a-e31d46e5cec7
+		summarizeBy: sum
+		sourceColumn: nav_recalculated_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nav_gap_eur
+		dataType: double
+		lineageTag: a5580202-b8d5-4a25-afad-44ee3c7f01ae
+		summarizeBy: sum
+		sourceColumn: nav_gap_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nav_gap_pct
+		dataType: double
+		lineageTag: 17eef16a-1d8a-46af-9017-886b98585f62
+		summarizeBy: sum
+		sourceColumn: nav_gap_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column daily_return
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: aa550f86-55bf-4444-a99e-fc8e63b7bcee
+		summarizeBy: sum
+		sourceColumn: daily_return
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_observations
+		dataType: int64
+		formatString: 0
+		lineageTag: 213fe70c-acc5-4971-bcbb-24946cc993f6
+		summarizeBy: sum
+		sourceColumn: return_observations
+
+		annotation SummarizationSetBy = Automatic
+
+	column volatility_annualised_260d
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f1853e1d-ebc5-4119-afd6-e04ab3b5bb70
+		summarizeBy: sum
+		sourceColumn: volatility_annualised_260d
+
+		annotation SummarizationSetBy = Automatic
+
+	column drawdown
+		dataType: double
+		lineageTag: 9daeeb34-1a9a-4ddf-809f-566e3039ebcd
+		summarizeBy: sum
+		sourceColumn: drawdown
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_drawdown_to_date
+		dataType: double
+		lineageTag: df50702f-f83f-4d2f-bb36-52461aa1b245
+		summarizeBy: sum
+		sourceColumn: max_drawdown_to_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column var_historical_95_1d
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 633e8f60-4539-416d-abdf-78ac7ab22df8
+		summarizeBy: sum
+		sourceColumn: var_historical_95_1d
+
+		annotation SummarizationSetBy = Automatic
+
+	column var_historical_99_1d
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4afb9e1a-ad4b-47b5-8e4d-e504501d8368
+		summarizeBy: sum
+		sourceColumn: var_historical_99_1d
+
+		annotation SummarizationSetBy = Automatic
+
+	column var_historical_95_1d_eur
+		dataType: double
+		lineageTag: 5b2f7b01-092d-4053-b975-dbe18872d625
+		summarizeBy: sum
+		sourceColumn: var_historical_95_1d_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column var_historical_99_1d_eur
+		dataType: double
+		lineageTag: c087f5f1-7a78-48b0-b4ba-79749f1fa08a
+		summarizeBy: sum
+		sourceColumn: var_historical_99_1d_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column methodology_note
+		dataType: string
+		lineageTag: ed6bfe3b-222a-4ed8-bb0c-ef25b3986f6b
+		summarizeBy: none
+		sourceColumn: methodology_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column built_at
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: b7ee0dec-5533-4029-9f90-493e4f0049c2
+		summarizeBy: none
+		sourceColumn: built_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition risk_metrics_daily = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(FolderPath & "\risk_metrics_daily.parquet")
+				    ),
+				    #"Changed type" = Table.TransformColumnTypes(Source,{{"nav_gap_pct", Percentage.Type}, {"nav_gap_eur", Percentage.Type}, {"daily_return", Percentage.Type}, {"volatility_annualised_260d", Percentage.Type}, {"drawdown", Percentage.Type}, {"max_drawdown_to_date", Percentage.Type}, {"var_historical_95_1d", Percentage.Type}, {"var_historical_99_1d", Percentage.Type}})
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

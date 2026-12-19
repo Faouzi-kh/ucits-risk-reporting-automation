@@ -1,0 +1,197 @@
+table issuer_concentration_latest
+	lineageTag: 15fd9ee0-621b-4197-a42f-b32faa97a112
+
+	column valuation_date
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 8064c2dd-f7df-48e2-a386-9cae116d857f
+		summarizeBy: none
+		sourceColumn: valuation_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fund_id
+		dataType: string
+		lineageTag: b97dbdea-e219-45e2-8c3f-93de2420ea55
+		summarizeBy: none
+		sourceColumn: fund_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_id
+		dataType: string
+		lineageTag: 7bf0136f-b1bf-47ad-9ba8-82f4c72c5b25
+		summarizeBy: none
+		sourceColumn: issuer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_name
+		dataType: string
+		lineageTag: ad850c24-079e-4bda-bd26-d989dc45cd9c
+		summarizeBy: none
+		sourceColumn: issuer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_group
+		dataType: string
+		lineageTag: 743fef3d-469c-42d2-83a3-82ca29144de8
+		summarizeBy: none
+		sourceColumn: issuer_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: 22c3a356-7c13-4db9-80b5-9a1dcd40f3e1
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_type
+		dataType: string
+		lineageTag: d4404f9f-0ac0-481c-b941-49dde4c90bf7
+		summarizeBy: none
+		sourceColumn: issuer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column positions_valued
+		dataType: int64
+		formatString: 0
+		lineageTag: 835241c4-e6a9-4e72-8749-c607818cca8c
+		summarizeBy: sum
+		sourceColumn: positions_valued
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_eur
+		dataType: double
+		lineageTag: cef490ca-99d0-4511-b87b-a4820d72916b
+		summarizeBy: sum
+		sourceColumn: market_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column group_market_value_eur
+		dataType: double
+		lineageTag: 92c6f119-f44a-4cb2-885f-6e068dfa93f1
+		summarizeBy: sum
+		sourceColumn: group_market_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nav_recalculated_eur
+		dataType: double
+		lineageTag: b3aec19a-e140-42ce-91fb-1474a659bcb2
+		summarizeBy: sum
+		sourceColumn: nav_recalculated_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column issuer_weight_nav
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a483c0fa-950c-4466-be89-60177b342127
+		summarizeBy: sum
+		sourceColumn: issuer_weight_nav
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_weight_nav
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 131c7e93-e3b0-46f7-8e3e-525f15c4f59b
+		summarizeBy: sum
+		sourceColumn: group_weight_nav
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_issuer_over_5pct
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3ff2124d-e4b4-4320-a532-65b726468e25
+		summarizeBy: none
+		sourceColumn: flag_issuer_over_5pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_issuer_over_10pct
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cdeb1aea-cef7-4b89-a5c6-8be58175d797
+		summarizeBy: none
+		sourceColumn: flag_issuer_over_10pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag_group_over_10pct
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: df1b81bd-d9ac-4010-a200-ae91808f4fa7
+		summarizeBy: none
+		sourceColumn: flag_group_over_10pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_issuers_over_10pct_total
+		dataType: double
+		lineageTag: 290f2a1d-fb01-472a-af01-ddfd801b7071
+		summarizeBy: sum
+		sourceColumn: weight_issuers_over_10pct_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_simplified_40pct_breach
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: eb565f72-1860-4b0e-84da-44b40ac2d488
+		summarizeBy: none
+		sourceColumn: flag_simplified_40pct_breach
+
+		annotation SummarizationSetBy = Automatic
+
+	column methodology_note
+		dataType: string
+		lineageTag: f78de492-5066-44e7-9735-bbb015e9af74
+		summarizeBy: none
+		sourceColumn: methodology_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column built_at
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 47903599-17fa-41d2-aa90-07291a0c6396
+		summarizeBy: none
+		sourceColumn: built_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition issuer_concentration_latest = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(FolderPath & "\issuer_concentration_latest.parquet")
+				    ),
+				    #"Changed type" = Table.TransformColumnTypes(Source,{{"issuer_weight_nav", Percentage.Type}, {"group_weight_nav", Percentage.Type}})
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

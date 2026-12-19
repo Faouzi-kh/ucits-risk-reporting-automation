@@ -1,0 +1,7 @@
+expression FolderPath = "C:\path\to\export_parquet" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5eba665d-1035-4a8c-9e2f-02eb07cb1803
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

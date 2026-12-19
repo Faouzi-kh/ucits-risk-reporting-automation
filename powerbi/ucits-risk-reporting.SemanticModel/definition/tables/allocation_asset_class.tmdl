@@ -1,0 +1,100 @@
+table allocation_asset_class
+	lineageTag: bd24f9ef-d140-4176-b866-2ff4293e742e
+
+	column valuation_date
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 2c6b73ab-7f71-42e1-b258-19a99991e78b
+		summarizeBy: none
+		sourceColumn: valuation_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fund_id
+		dataType: string
+		lineageTag: 039b03ff-b569-435c-b21d-cf9cf3a1b9e7
+		summarizeBy: none
+		sourceColumn: fund_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_class
+		dataType: string
+		lineageTag: 75a459eb-fca4-4789-b923-0c7c49ca1e10
+		summarizeBy: none
+		sourceColumn: asset_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column positions_valued
+		dataType: int64
+		formatString: 0
+		lineageTag: 831c76b6-5917-483f-8b3a-7752f132e418
+		summarizeBy: sum
+		sourceColumn: positions_valued
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_eur
+		dataType: double
+		lineageTag: d324917e-4d77-4744-955b-da0ca898265a
+		summarizeBy: sum
+		sourceColumn: market_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weight_nav
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0a418a29-7da8-4798-a049-e8b2a4d77481
+		summarizeBy: sum
+		sourceColumn: weight_nav
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_invested
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b1013332-eb79-4f33-854a-c56af608214b
+		summarizeBy: sum
+		sourceColumn: weight_invested
+
+		annotation SummarizationSetBy = Automatic
+
+	column nav_recalculated_eur
+		dataType: double
+		lineageTag: 1452b6f0-efd8-4033-bba9-e128fe19c7f3
+		summarizeBy: sum
+		sourceColumn: nav_recalculated_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column built_at
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: c450e9db-f6e6-46ab-bd57-9cf1de5854da
+		summarizeBy: none
+		sourceColumn: built_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition allocation_asset_class = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(FolderPath & "\allocation_asset_class.parquet")
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

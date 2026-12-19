@@ -1,0 +1,20 @@
+relationship 381a4f6d-ed21-5599-5fc1-f5077c56bdd1
+	fromColumn: portfolio_valuation_daily.valuation_date
+	toColumn: DimDate.Date
+
+relationship db5af351-8cf7-9708-0305-b07f77158975
+	fromColumn: allocation_asset_class.valuation_date
+	toColumn: DimDate.Date
+
+relationship fb5d78d6-60ff-2f75-ee82-d2fd627b078f
+	fromColumn: allocation_country.valuation_date
+	toColumn: DimDate.Date
+
+relationship 3da4c01e-4d60-54aa-7217-8dd98c195730
+	fromColumn: allocation_currency.valuation_date
+	toColumn: DimDate.Date
+
+relationship a72e1b36-65ac-79d2-21e5-87803a605aa1
+	fromColumn: risk_metrics_daily.valuation_date
+	toColumn: DimDate.Date
+

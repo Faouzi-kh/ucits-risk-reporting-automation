@@ -1,0 +1,192 @@
+table top_holdings_latest
+	lineageTag: 46c29cb5-3c90-4737-82b0-26aa326e9fd3
+
+	column valuation_date
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 4bcb1ab0-9bd6-4ad5-82b9-2c01618cd84e
+		summarizeBy: none
+		sourceColumn: valuation_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fund_id
+		dataType: string
+		lineageTag: b7c2754f-a0ba-4cb9-a5b2-41d379475a31
+		summarizeBy: none
+		sourceColumn: fund_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column holding_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ea06bea-def4-4f3f-9620-3170e2fa5149
+		summarizeBy: sum
+		sourceColumn: holding_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_id
+		dataType: string
+		lineageTag: fed74a03-d78b-4605-aecd-2d15cbb14767
+		summarizeBy: none
+		sourceColumn: instrument_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column isin
+		dataType: string
+		lineageTag: 46f9a9e9-3f5a-45d6-a318-23c1dabdd250
+		summarizeBy: none
+		sourceColumn: isin
+
+		annotation SummarizationSetBy = Automatic
+
+	column ticker
+		dataType: string
+		lineageTag: 6499a1d8-6078-4aa3-8689-3dd545556739
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_name
+		dataType: string
+		lineageTag: f10d6edf-4b5f-4ebf-9626-bab5d3986e86
+		summarizeBy: none
+		sourceColumn: instrument_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column asset_class
+		dataType: string
+		lineageTag: dc88e35c-3bd3-4753-b2c6-7d0b8e9b5071
+		summarizeBy: none
+		sourceColumn: asset_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: f8b8a2c8-bee6-4626-8b8f-4620082dd938
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_currency
+		dataType: string
+		lineageTag: 2cae11cb-5e9e-4a0a-b85a-c8ebf4439edc
+		summarizeBy: none
+		sourceColumn: instrument_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_id
+		dataType: string
+		lineageTag: 26eb6c6c-6349-43e1-8de2-81ad2ad14836
+		summarizeBy: none
+		sourceColumn: issuer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_name
+		dataType: string
+		lineageTag: a83a336f-3ef6-4498-bd1b-468a6f69f7f2
+		summarizeBy: none
+		sourceColumn: issuer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_group
+		dataType: string
+		lineageTag: 8678f0b3-3b74-4845-b444-eaecf1b82612
+		summarizeBy: none
+		sourceColumn: issuer_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: double
+		lineageTag: 3b66e1f5-81aa-4db6-bf56-79db3be79778
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price
+		dataType: double
+		lineageTag: ac4cc1ca-b89c-4e76-b05c-e41ef6088fc1
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_currency
+		dataType: string
+		lineageTag: d8a0d94e-0aba-4bd2-9ff6-f7aa9d2e7c05
+		summarizeBy: none
+		sourceColumn: price_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_eur
+		dataType: double
+		lineageTag: 59b10183-0737-4fb1-bead-52879a86bc83
+		formatString: "€"#,##0;-"€"#,##0;"€"0
+		summarizeBy: sum
+		sourceColumn: market_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weight_nav
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 765598d7-f275-46f0-afdb-af9705860523
+		summarizeBy: sum
+		sourceColumn: weight_nav
+
+		annotation SummarizationSetBy = Automatic
+
+	column nav_recalculated_eur
+		dataType: double
+		lineageTag: 09805310-804d-4e72-9ca5-c26e297d9ed9
+		summarizeBy: sum
+		sourceColumn: nav_recalculated_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column built_at
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 41e1a992-59ae-4eaa-a4a8-fba24cf7d0d7
+		summarizeBy: none
+		sourceColumn: built_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition top_holdings_latest = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(FolderPath & "\top_holdings_latest.parquet")
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,26 @@
+# Data (regenerable / local only)
+data/
+output/
+*.parquet
+*.csv
+!sample-data/*.csv
+# Power BI local artefacts
+*.pbix
+cache.abf
+.pbi/
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Secrets & local config
+.env
+*.env
+*secret*
+*token*
+*.pem
+*.key
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

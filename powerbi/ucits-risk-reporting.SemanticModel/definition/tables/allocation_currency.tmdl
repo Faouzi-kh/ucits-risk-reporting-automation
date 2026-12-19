@@ -1,0 +1,100 @@
+table allocation_currency
+	lineageTag: 1f9c1e18-184b-4409-b002-437bea87d748
+
+	column valuation_date
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: f8f3196b-d811-42ac-b61f-a413dc935ba2
+		summarizeBy: none
+		sourceColumn: valuation_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fund_id
+		dataType: string
+		lineageTag: 197ffa4f-0092-43ad-8855-70c0ebed3b8b
+		summarizeBy: none
+		sourceColumn: fund_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_currency
+		dataType: string
+		lineageTag: d4182426-9315-49b5-bba8-b513aa906dc5
+		summarizeBy: none
+		sourceColumn: instrument_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column positions_valued
+		dataType: int64
+		formatString: 0
+		lineageTag: bcf996d2-3fb7-4b3e-a2b0-1ecf3bdf4216
+		summarizeBy: sum
+		sourceColumn: positions_valued
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_eur
+		dataType: double
+		lineageTag: e8efb8e8-4a10-4a54-ab61-8e715d658e14
+		summarizeBy: sum
+		sourceColumn: market_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weight_nav
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0482eb1c-e108-4c33-b42c-664692fd5f3c
+		summarizeBy: sum
+		sourceColumn: weight_nav
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_invested
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 756a468a-c4b5-485d-8be9-5fcff0fff90d
+		summarizeBy: sum
+		sourceColumn: weight_invested
+
+		annotation SummarizationSetBy = Automatic
+
+	column nav_recalculated_eur
+		dataType: double
+		lineageTag: ea0dd18e-f0a4-4da9-954a-b6d8c77cdce6
+		summarizeBy: sum
+		sourceColumn: nav_recalculated_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column built_at
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 4ebf8775-50c1-47ad-b803-1bdc223ab6f9
+		summarizeBy: none
+		sourceColumn: built_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition allocation_currency = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(FolderPath & "\allocation_currency.parquet")
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

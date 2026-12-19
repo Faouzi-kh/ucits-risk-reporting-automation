@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 453.33333333333337
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1288.8556556600643,
+            "y": 1538.0997677222372
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "18a78478-8415-4a04-b299-1cb1bf33f9d1",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 991.1332879663692,
+            "y": 1234.3525219610012
+          },
+          "nodeIndex": "allocation_asset_class",
+          "nodeLineageTag": "bd24f9ef-d140-4176-b866-2ff4293e742e",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 73.30844078080543,
+            "y": 1402.3391735114496
+          },
+          "nodeIndex": "allocation_country",
+          "nodeLineageTag": "223fffa2-34f6-44f4-bee8-33f64ee4653a",
+          "size": {
+            "height": 221,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 379.5900553171688,
+            "y": 1607.9091524822466
+          },
+          "nodeIndex": "allocation_currency",
+          "nodeLineageTag": "1f9c1e18-184b-4409-b002-437bea87d748",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1602.3262704225094,
+            "y": 1154.8187095627425
+          },
+          "nodeIndex": "exceptions_summary",
+          "nodeLineageTag": "8c93bd74-6c53-4af7-b837-78c4068635e8",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 748.2563892872098,
+            "y": 1610.846579188511
+          },
+          "nodeIndex": "issuer_concentration_latest",
+          "nodeLineageTag": "15fd9ee0-621b-4197-a42f-b32faa97a112",
+          "size": {
+            "height": 300,
+            "width": 262.0701754385964
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 23.68421052631578,
+            "y": 675.5488275807716
+          },
+          "nodeIndex": "liquidity_buckets_latest",
+          "nodeLineageTag": "3b320391-0551-4a1f-b4b2-eeaac02ecd02",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 522.0376267347344,
+            "y": 1156.405296552459
+          },
+          "nodeIndex": "portfolio_valuation_daily",
+          "nodeLineageTag": "b118f597-86c3-419c-b2d7-8ffa4b199ebf",
+          "size": {
+            "height": 401.25,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 348.74818177749665,
+            "y": 676.6917006387857
+          },
+          "nodeIndex": "position_valuation_daily",
+          "nodeLineageTag": "f0630522-7638-4691-9776-13b39c78b786",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 692.6434815819687,
+            "y": 557.8947368421053
+          },
+          "nodeIndex": "position_valuation_latest",
+          "nodeLineageTag": "76817037-45cb-43c4-8a4f-ca14dae11146",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 1044.5072487716163
+          },
+          "nodeIndex": "risk_metrics_daily",
+          "nodeLineageTag": "05a5945a-5970-41fd-85fb-83c1b700404e",
+          "size": {
+            "height": 248.75,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 991.0083422477348,
+            "y": 873.684210526316
+          },
+          "nodeIndex": "top_holdings_latest",
+          "nodeLineageTag": "46c29cb5-3c90-4737-82b0-26aa326e9fd3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1886.3262704225094,
+            "y": 810.4408334539046
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "b97c0308-9a01-4ac0-bb2f-0d099a155bec",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 60,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

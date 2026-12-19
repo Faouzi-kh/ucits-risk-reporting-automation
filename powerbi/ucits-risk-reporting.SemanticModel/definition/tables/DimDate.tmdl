@@ -1,0 +1,51 @@
+table DimDate
+	lineageTag: 18a78478-8415-4a04-b299-1cb1bf33f9d1
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: dd MMM yyyy
+		lineageTag: 9acece27-10b0-4c13-90f8-57080945d629
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		lineageTag: 8ccdc225-b49b-4caa-a6b9-f1dca3e3ae85
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: d15ae89c-d05f-4084-89c2-645d20ddaa32
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month label'
+		lineageTag: 06aa7e8e-bbb1-4a6f-ac14-102be8e2ab98
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month label]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2025, 12, 19 ), DATE ( 2026, 12, 17 ) ),
+				    "Year", YEAR ( [Date] ),
+				    "Month", FORMAT ( [Date], "yyyy-mm" ),
+				    "Month label", FORMAT ( [Date], "mmm yyyy", "en-GB" )
+				)
+
+	annotation PBI_Id = 79abd8e133aa479ab57ebe23ad4d49e7
+

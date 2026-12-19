@@ -1,0 +1,101 @@
+table liquidity_buckets_latest
+	lineageTag: 3b320391-0551-4a1f-b4b2-eeaac02ecd02
+
+	column valuation_date
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 920eac6d-7fc8-40b7-833a-a48dd6885d89
+		summarizeBy: none
+		sourceColumn: valuation_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fund_id
+		dataType: string
+		lineageTag: 79ec6d0b-5fe0-4bb9-afa3-e2850a731643
+		summarizeBy: none
+		sourceColumn: fund_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column liquidity_bucket
+		dataType: string
+		lineageTag: 69ca9923-d2e0-49b7-8db5-c13467efa26c
+		summarizeBy: none
+		sourceColumn: liquidity_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column positions_valued
+		dataType: int64
+		formatString: 0
+		lineageTag: 973562e8-534c-4863-8fa1-f1847bcb135e
+		summarizeBy: sum
+		sourceColumn: positions_valued
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_eur
+		dataType: double
+		lineageTag: ae969016-f083-43b2-ae04-c5dec8de54f4
+		summarizeBy: sum
+		sourceColumn: market_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weight_nav
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8acd5038-37eb-4563-bb2d-6d7b57726a95
+		summarizeBy: sum
+		sourceColumn: weight_nav
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_invested
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e76e28d1-df48-48f6-8c67-b97c95cff103
+		summarizeBy: sum
+		sourceColumn: weight_invested
+
+		annotation SummarizationSetBy = Automatic
+
+	column nav_recalculated_eur
+		dataType: double
+		lineageTag: 10b3afb4-beec-4da3-a0c5-9074b6b6b93e
+		summarizeBy: sum
+		sourceColumn: nav_recalculated_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column built_at
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 315a3fb4-e3c0-4609-bdbd-75518d9907ff
+		summarizeBy: none
+		sourceColumn: built_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition liquidity_buckets_latest = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(
+				        File.Contents(FolderPath & "\liquidity_buckets_latest.parquet")
+				    ),
+				    #"Changed type" = Table.TransformColumnTypes(Source,{{"weight_nav", Percentage.Type}, {"weight_invested", Percentage.Type}})
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

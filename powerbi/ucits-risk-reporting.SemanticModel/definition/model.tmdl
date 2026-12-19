@@ -1,0 +1,31 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["FolderPath","portfolio_valuation_daily","allocation_country","position_valuation_daily","position_valuation_latest","allocation_asset_class","allocation_currency","top_holdings_latest","issuer_concentration_latest","liquidity_buckets_latest","risk_metrics_daily","exceptions_summary","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimDate
+ref table portfolio_valuation_daily
+ref table allocation_country
+ref table position_valuation_daily
+ref table position_valuation_latest
+ref table allocation_asset_class
+ref table allocation_currency
+ref table top_holdings_latest
+ref table issuer_concentration_latest
+ref table liquidity_buckets_latest
+ref table risk_metrics_daily
+ref table exceptions_summary
+ref table _Measures
+
+ref cultureInfo en-GB
+

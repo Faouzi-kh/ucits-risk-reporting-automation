@@ -1,0 +1,207 @@
+table portfolio_valuation_daily
+	lineageTag: b118f597-86c3-419c-b2d7-8ffa4b199ebf
+
+	column valuation_date
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 43f2a82b-04a3-4fe9-ae63-6bc62a0b662e
+		summarizeBy: none
+		sourceColumn: valuation_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fund_id
+		dataType: string
+		lineageTag: 5daadac3-9ab5-476d-90ba-20f3f8cddb62
+		summarizeBy: none
+		sourceColumn: fund_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column positions_total
+		dataType: int64
+		formatString: 0
+		lineageTag: a719d264-6f05-47a4-aaaf-979f8220b5e6
+		summarizeBy: sum
+		sourceColumn: positions_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column positions_valued
+		dataType: int64
+		formatString: 0
+		lineageTag: f47433b3-12b8-462d-9dcc-85f5b87b0060
+		summarizeBy: sum
+		sourceColumn: positions_valued
+
+		annotation SummarizationSetBy = Automatic
+
+	column positions_unvalued
+		dataType: int64
+		formatString: 0
+		lineageTag: c9b5021e-10af-4d73-99d6-33505bddaa86
+		summarizeBy: sum
+		sourceColumn: positions_unvalued
+
+		annotation SummarizationSetBy = Automatic
+
+	column positions_missing_price
+		dataType: int64
+		formatString: 0
+		lineageTag: 55df05aa-512b-4199-8f88-24a21b9d83b2
+		summarizeBy: sum
+		sourceColumn: positions_missing_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column positions_negative_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 486ca42c-932c-4ced-9698-d68ae36a30dd
+		summarizeBy: sum
+		sourceColumn: positions_negative_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column invested_market_value_eur
+		dataType: double
+		lineageTag: 641cac44-f9e8-4bd3-a1ec-0350f3210f49
+		summarizeBy: sum
+		sourceColumn: invested_market_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column invested_accounting_value_eur
+		dataType: double
+		lineageTag: 0343d84b-02cf-4199-abd2-dd4d93bc8411
+		summarizeBy: sum
+		sourceColumn: invested_accounting_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cash_eur
+		dataType: double
+		lineageTag: 84841046-8a4f-438d-a11d-f3106037f722
+		summarizeBy: sum
+		sourceColumn: cash_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column liabilities_eur
+		dataType: double
+		lineageTag: 3137723d-21fe-4856-8d47-32ead3dfc5d3
+		summarizeBy: sum
+		sourceColumn: liabilities_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nav_recalculated_eur
+		dataType: double
+		lineageTag: e35538d8-5b35-42e8-971f-fa2e19736836
+		summarizeBy: sum
+		sourceColumn: nav_recalculated_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nav_accounting_eur
+		dataType: double
+		lineageTag: 2eee3f18-3d93-4d59-8934-ff608ae500b7
+		summarizeBy: sum
+		sourceColumn: nav_accounting_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nav_gap_eur
+		dataType: double
+		lineageTag: c4d8d2eb-df0b-4beb-befd-a69217ceea65
+		summarizeBy: sum
+		sourceColumn: nav_gap_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nav_gap_pct
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d321d938-d37e-4707-8726-60835267d218
+		summarizeBy: sum
+		sourceColumn: nav_gap_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column cash_weight_nav
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 126bc1a2-2c33-4066-a228-f8ff65e43a17
+		summarizeBy: sum
+		sourceColumn: cash_weight_nav
+
+		annotation SummarizationSetBy = Automatic
+
+	column shares_outstanding
+		dataType: double
+		lineageTag: d1e053eb-b91b-4f6b-b08b-f7912dc39c03
+		summarizeBy: sum
+		sourceColumn: shares_outstanding
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nav_per_share_recalculated
+		dataType: double
+		lineageTag: 3ff627ff-3480-4da3-b229-45bda2185bfe
+		summarizeBy: sum
+		sourceColumn: nav_per_share_recalculated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nav_per_share_accounting
+		dataType: double
+		lineageTag: 5b5932f2-5644-43c4-8b38-cfbd00b61ed3
+		summarizeBy: sum
+		sourceColumn: nav_per_share_accounting
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column built_at
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: d4c29094-05ba-4630-81a7-b102dd387e12
+		summarizeBy: none
+		sourceColumn: built_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition portfolio_valuation_daily = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(FolderPath & "\portfolio_valuation_daily.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null]),
+				    #"Changed type" = Table.TransformColumnTypes(Source,{{"nav_gap_pct", Percentage.Type}})
+				in
+				    #"Changed type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
